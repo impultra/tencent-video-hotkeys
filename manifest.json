@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "快捷键与纯净播放优化 · 腾讯视频",
+  "version": "1.2.0",
+  "description": "适配腾讯视频：空格/K暂停｜F/W全屏｜I画中画｜D弹幕｜M静音｜↑/↓音量｜H/J/L/;±2/20秒｜</>逐帧｜-/+/退格0.2X倍速｜(/)上下集｜Ctrl+S截图｜藏栏藏鼠｜记忆倍速",
+  "permissions": [
+    "tabs",
+    "downloads",
+    "storage",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://v.qq.com/*",
+    "http://v.qq.com/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "快捷键与纯净播放优化 · 腾讯视频",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://v.qq.com/*",
+        "http://v.qq.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://v.qq.com/*",
+        "http://v.qq.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_idle",
+      "world": "ISOLATED"
+    }
+  ]
+}
